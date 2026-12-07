@@ -1967,7 +1967,7 @@ def process(obj, args_in=None, cmd=True, cfg='', cfg_root='', cfg_ext='',
                     _name, _val = _arg.split('=')
                 except ValueError as e:
                     raise ValueError('Invalid argument provided: {} :: {}'.format(_arg, e))
-                if pf:
+                if pf and not suspend_pf:
                     _name = '{}.{}'.format(pf, _name)
 
                 if ',' in _name:
